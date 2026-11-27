@@ -1,3 +1,4 @@
+import HomeMenuButton from '../../components/common/HomeMenuButton';
 ﻿import React, { useEffect, useRef, useState } from 'react';
 import { FlatList, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
@@ -166,7 +167,8 @@ export default function HomeScreen({ navigation }: Props) {
                 <Ionicons name="person" size={18} color={colors.ink} />
               </TouchableOpacity>
             </View>
-            <Text style={styles.greeting}>Olá{firstName ? `, ${firstName}` : ''} 👋</Text>
+            <HomeMenuButton />
+          <Text style={styles.greeting}>Olá{firstName ? `, ${firstName}` : ''} 👋</Text>
             <Text style={styles.subGreeting}>Para onde vamos hoje?</Text>
           </SafeAreaView>
         </LinearGradient>

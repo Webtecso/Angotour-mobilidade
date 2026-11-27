@@ -21,6 +21,7 @@ import { TripProvider } from './src/contexts/TripContext';
 import { SettingsProvider } from './src/contexts/SettingsContext';
 import { LocationProvider } from './src/contexts/LocationContext';
 import RootNavigator from './src/navigation/RootNavigator';
+import { AppModeProvider } from './src/contexts/AppModeContext';
 import { colors } from './src/constants/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -54,7 +55,9 @@ export default function App() {
           <LocationProvider>
             <AuthProvider>
               <TripProvider>
-                <RootNavigator />
+                <AppModeProvider>
+                  <RootNavigator />
+                </AppModeProvider>
                 <StatusBar style="dark" />
               </TripProvider>
             </AuthProvider>

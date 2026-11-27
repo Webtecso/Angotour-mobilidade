@@ -19,3 +19,6 @@ audit-next.txt
 .expo/
 *.removed
 audit-*.txt
+
+# backups dos scripts de patch
+*.bak*
