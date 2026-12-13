@@ -16,13 +16,18 @@ export function connectTripSocket(
   remoteTripId: string,
   onStatus: (status: string) => void,
   onConnected?: () => void,
-  onDriverLocation?: (position: DriverPosition) => void
+  onDriverLocation?: (position: DriverPosition) => void,
+  onSelfieNeeded?: () => void
 ): () => void {
   const socket: Socket = io(API_BASE_URL, { transports: ['websocket'], reconnection: true });
 
   socket.on('connect', () => {
     socket.emit('join_trip', remoteTripId);
     onConnected?.();
+  });
+
+  socket.on('selfie_needed', (payload: { tripId: string }) => {
+    if (payload.tripId === remoteTripId) onSelfieNeeded?.();
   });
 
   socket.on('trip_status_update', (payload: { tripId: string; status: string }) => {

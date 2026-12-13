@@ -6,6 +6,7 @@ import ScreenContainer from '../../components/common/ScreenContainer';
 import { useTrip } from '../../contexts/TripContext';
 import { useSettings } from '../../contexts/SettingsContext';
 import { getFavoriteDriver } from '../../services/favoriteDriverStore';
+import { captureSecuritySelfie } from '../../services/selfieCapture';
 import { HomeStackParamList } from '../../navigation/types';
 import { colors, radius, spacing, typography } from '../../constants/theme';
 
@@ -49,13 +50,21 @@ export default function RequestingDriverScreen({ navigation }: Props) {
   // observa o activeTrip e so avanca quando o contexto estiver mesmo pronto.
   useEffect(() => {
     let cancelled = false;
-    getFavoriteDriver()
-      .catch(() => null)
-      .then((fav) => {
-        if (cancelled) return;
-        assignDriver(womenModeEnabled, fav?.driverId);
-        setAssignTriggered(true);
-      });
+    captureSecuritySelfie().then((ok) => {
+      if (cancelled) return;
+      if (!ok) {
+        cancelTrip();
+        navigation.popToTop();
+        return;
+      }
+      getFavoriteDriver()
+        .catch(() => null)
+        .then((fav) => {
+          if (cancelled) return;
+          assignDriver(womenModeEnabled, fav?.driverId);
+          setAssignTriggered(true);
+        });
+    });
 
     const timers = STEPS.map((_, i) => setTimeout(() => setStepIndex(i + 1), (i + 1) * 700));
 

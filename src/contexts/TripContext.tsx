@@ -7,6 +7,8 @@ import { mirrorCancel, mirrorComplete, mirrorCreateAndAssign, mirrorStart, RealD
 import { tripsApi } from '../services/api';
 import { Alert } from 'react-native';
 import { connectTripSocket } from '../services/tripSocket';
+import { captureSecuritySelfie } from '../services/selfieCapture';
+let selfieBusy = false;
 import { tripLiveRemote } from '../services/extrasApi';
 import { syncPricing } from '../services/pricingSync';
 import { useSettings } from './SettingsContext';
@@ -376,7 +378,11 @@ export function TripProvider({ children }: { children: React.ReactNode }) {
       tripLiveRemote.get(remoteTripId).then((t) => applyServerStatus(t.status)).catch(() => {});
     };
 
-    return connectTripSocket(remoteTripId, applyServerStatus, syncNow, setDriverLocation);
+    return connectTripSocket(remoteTripId, applyServerStatus, syncNow, setDriverLocation, () => {
+      if (selfieBusy) return;
+      selfieBusy = true;
+      void Promise.resolve(captureSecuritySelfie()).finally(() => { selfieBusy = false; });
+    });
   }, [remoteTripId]);
 
   // Reservas: quando o servidor atribui motorista, a reserva passa a viagem activa.

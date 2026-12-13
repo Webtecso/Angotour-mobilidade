@@ -253,3 +253,11 @@ export function notifyUnauthorized(): void {
   unauthorizedFired = true;
   unauthorizedHandler();
 }
+
+// Selfie de seguranca (POST /selfie-checks): exigida pelo servidor antes de criar uma viagem imediata.
+export const selfieChecksApi = {
+  status: () => request<{ valid: boolean }>('/selfie-checks/status', { auth: true }),
+  challenge: () => request<{ token: string; text: string }>('/selfie-checks/challenge', { auth: true }),
+  submit: (imageBase64: string, challengeToken: string) =>
+    request<{ id: string }>('/selfie-checks', { method: 'POST', body: { imageBase64, challengeToken }, auth: true }),
+};
