@@ -1,6 +1,7 @@
 ﻿import { Alert } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { selfieChecksApi } from './api';
+import { ensureBiRegistered } from './biPrompt';
 
 /**
  * Selfie de seguranca antes de pedir a viagem. So pede se a anterior expirou (de noite vale 3 min).
@@ -8,6 +9,7 @@ import { selfieChecksApi } from './api';
  * Devolve true se ja ha selfie valida ou se ficou registada.
  */
 export async function captureSecuritySelfie(): Promise<boolean> {
+  if (!(await ensureBiRegistered())) return false;
   try {
     const s = await selfieChecksApi.status();
     if (s.valid) return true;

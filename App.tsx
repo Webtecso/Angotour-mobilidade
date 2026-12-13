@@ -1,3 +1,4 @@
+import BiPromptHost from './src/components/common/BiPromptHost';
 ﻿import React, { useCallback } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -56,7 +57,7 @@ export default function App() {
             <AuthProvider>
               <TripProvider>
                 <AppModeProvider>
-                  <RootNavigator />
+                  <><RootNavigator /><BiPromptHost /></>
                 </AppModeProvider>
                 <StatusBar style="dark" />
               </TripProvider>

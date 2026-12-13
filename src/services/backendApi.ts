@@ -36,6 +36,11 @@ export const profileRemote = {
   verifyIdentity: () => call<RemoteProfile>('/profile/verify-identity', 'POST'),
 };
 
+export const identityRemote = {
+  me: () => call<{ registered: boolean; last3?: string; required?: boolean }>('/identity/me'),
+  set: (biNumber: string) => call<{ registered: boolean; last3?: string }>('/identity/me', 'POST', { biNumber }),
+};
+
 export const pushRemote = {
   registerToken: (pushToken: string) => call<void>('/profile/push-token', 'PATCH', { pushToken }),
 };

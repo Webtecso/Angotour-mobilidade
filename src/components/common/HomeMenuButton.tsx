@@ -5,6 +5,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import HomeModeSwitch from './HomeModeSwitch';
 import LegalModal from './LegalModal';
+import { openBiPrompt } from '../../services/biPrompt';
 import { useAuth } from '../../contexts/AuthContext';
 import { colors, radius, spacing, typography } from '../../constants/theme';
 
@@ -52,6 +53,16 @@ export default function HomeMenuButton() {
               </TouchableOpacity>
             ))}
 
+            <TouchableOpacity
+              style={styles.item}
+              onPress={() => {
+                setOpen(false);
+                setTimeout(() => { void openBiPrompt(); }, 300);
+              }}
+            >
+              <Ionicons name="card-outline" size={20} color={colors.primary} />
+              <Text style={styles.itemText}>O meu BI</Text>
+            </TouchableOpacity>
             <View style={styles.divider} />
             <TouchableOpacity
               style={styles.item}
